@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IHM Grazmec · Atualizações</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f6; --ink:#1d2121; --muted:#5d6563; --line:#d5d9d7; --card:#fff; --brand:#c61a1e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141716; --ink:#eef1ef; --muted:#a6aeab; --line:#333a38; --card:#1d2120; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:32px 16px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  p { color:var(--muted); margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:10px; padding:16px; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:0; }
+  dt { color:var(--muted); } dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>IHM Grazmec · Atualizações</h1>
+  <p>Firmware publicado para as máquinas de batelada laboratorial. As máquinas não acessam este site: o navegador do operador baixa o pacote assinado e o instala nas máquinas paradas.</p>
+  <section class="card" aria-live="polite">
+    <dl id="info"><dt>Versão atual</dt><dd>Carregando…</dd></dl>
+  </section>
+</main>
+<script>
+fetch('manifest.json', {cache:'no-store'}).then(r => r.json()).then(m => {
+  const rows = [['Versão atual', m.version], ['Pacote', m.package], ['Tamanho', Math.round(m.size / 1024) + ' KB'],
+    ['Publicado em', new Date(m.published_at).toLocaleString('pt-BR')], ['SHA-256', m.sha256]];
+  const info = document.getElementById('info');
+  info.replaceChildren(...rows.flatMap(([k, v]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k;
+    if (k === 'Pacote') { const a = document.createElement('a'); a.href = v; a.textContent = v; dd.append(a); }
+    else dd.textContent = v;
+    return [dt, dd];
+  }));
+}).catch(() => { document.getElementById('info').innerHTML = '<dt>Versão atual</dt><dd>Manifest indisponível.</dd>'; });
+</script>
+</body>
+</html>
