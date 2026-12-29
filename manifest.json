@@ -1,7 +1,8 @@
 {
-  "version": "0.11.0",
-  "package": "ihm-grazmec-0.11.0.gzota",
-  "size": 1417120,
-  "sha256": "2a42788f73d7068b1d7b94d09e00d3b2e55c38154b0d8bc50a48b6c9e0ac652a",
-  "published_at": "2026-12-28T19:24:13Z"
+  "version": "0.13.1",
+  "model": "esp32c3",
+  "package": "ihm-grazmec-0.13.1.gzota",
+  "size": 1443056,
+  "sha256": "7dd1e081c67c4638d925d812bf9e1b89c72f807722454826457867423db19366",
+  "published_at": "2026-12-29T17:33:17Z"
 }
